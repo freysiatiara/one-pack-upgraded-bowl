@@ -29,8 +29,11 @@ def main():
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, exist_ok=True)
+    text = RECIPE
+    if not 1 <= len(text) <= 1000 or not text.strip():
+        raise ValueError("recipe must be 1-1000 non-whitespace characters")
     with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(RECIPE)
+        handle.write(text)
     os.chmod(path, 0o644)
 
 
